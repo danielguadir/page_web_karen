@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Next.js System Colors */
+  --background: #FFF7FA;
+  --foreground: #1F1F1F;
+
+  /* Primitive Colors - Premium Feminine Theme */
+  --color-brand-primary: #E85D9E;    /* Rosa Fuerte Elegante */
+  --color-brand-secondary: #FFF7FA;  /* Rosa Suave de Fondo */
+  --color-gold: #C9A227;             /* Dorado Premium */
+  --color-gold-light: #F3E5AB;       /* Dorado Claro */
+
+  /* Semantic Variables for Design System Overriding */
+  --primary-color: #E85D9E;
+  --primary-color-hover: #F472B6;
+  --primary-color-active: #DB2777;
+  --primary-text: #FFFFFF;
+
+  --bg-color: #FFF7FA;
+  --surface-color: #FFFFFF;
+  --text-primary: #1F1F1F;
+  --text-secondary: #6B7280;
+  
+  --border-color: rgba(232, 93, 158, 0.15); /* Bordes en rosa suave */
+}
+
+/* Custom Scrollbar for a premium experience */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF7FA;
+}
+::-webkit-scrollbar-thumb {
+  background: #FAD7E8;
+  border-radius: 5px;
+  border: 2px solid #FFF7FA;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E85D9E;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Selection Color to match branding */
+::selection {
+  background-color: rgba(232, 93, 158, 0.2);
+  color: #1F1F1F;
+}
+
+@layer utilities {
+  .animate-blob {
+    animation: blob 9s infinite;
+  }
+  .animation-delay-2000 {
+    animation-delay: 2.5s;
+  }
+  .animation-delay-4000 {
+    animation-delay: 5s;
+  }
+
+  @keyframes blob {
+    0% {
+      transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+      transform: translate(40px, -40px) scale(1.15);
+    }
+    66% {
+      transform: translate(-30px, 30px) scale(0.9);
+    }
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+  }
+
+  /* Custom Glow for Gold and Pink accents */
+  .text-glow-pink {
+    text-shadow: 0 0 20px rgba(232, 93, 158, 0.3);
+  }
+  
+  .text-glow-gold {
+    text-shadow: 0 0 15px rgba(201, 162, 39, 0.25);
+  }
+
+  .border-gold-gradient {
+    border-image: linear-gradient(to right, #C9A227, #F3E5AB, #C9A227) 1;
+  }
+
+  /* Glassmorphism Panel tailored to the brand */
+  .glass-panel-pink {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(232, 93, 158, 0.15);
+  }
+
+  .bg-grid-pink {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none' stroke='rgb(232 93 158 / 0.04)'%3E%3Cpath d='M0 .5H31.5V32'/%3E%3C/svg%3E");
+  }
+}
+
+/* Override Design System classes to ensure premium branding */
+.btn--contained {
+  background-color: var(--primary-color) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  border-radius: 9999px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 14px rgba(232, 93, 158, 0.3) !important;
+}
+
+.btn--contained:hover {
+  background-color: var(--primary-color-hover) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(232, 93, 158, 0.4) !important;
+}
+
+.btn--outlined {
+  border: 2px solid var(--primary-color) !important;
+  color: var(--primary-color) !important;
+  background-color: transparent !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn--outlined:hover {
+  background-color: rgba(232, 93, 158, 0.05) !important;
+  border-color: var(--primary-color-hover) !important;
+  color: var(--primary-color-hover) !important;
+  transform: translateY(-2px) !important;
+}
+
+.card {
+  background-color: #ffffff !important;
+  color: #1f1f1f !important;
+  border: 1px solid rgba(232, 93, 158, 0.1) !important;
+  border-radius: 24px !important;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.card--clickable:hover {
+  transform: translateY(-6px) !important;
+  border-color: rgba(232, 93, 158, 0.3) !important;
+  box-shadow: 0 20px 40px rgba(232, 93, 158, 0.08) !important;
+}
+
+/* Modales e interacción del Design System */
+.modal__container {
+  background-color: #ffffff !important;
+  border: 1px solid rgba(232, 93, 158, 0.2) !important;
+  border-radius: 28px !important;
+  box-shadow: 0 25px 50px -12px rgba(232, 93, 158, 0.25) !important;
+}
+
+.modal__header {
+  border-bottom: 1px solid rgba(232, 93, 158, 0.1) !important;
+  padding: 1.5rem !important;
+}
+
+.modal__header h3 {
+  color: #1f1f1f !important;
+  font-family: 'Playfair Display', serif !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+}
+
+.modal__content {
+  padding: 1.5rem !important;
+  color: #4b5563 !important;
+}
+
+.modal__footer {
+  border-top: 1px solid rgba(232, 93, 158, 0.1) !important;
+  padding: 1.25rem 1.5rem !important;
+}
